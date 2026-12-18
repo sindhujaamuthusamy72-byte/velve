@@ -1,0 +1,364 @@
+.velve-contact {
+  background-color: var(--color-ivory);
+  min-height: calc(100svh - var(--header-height));
+  padding-top: clamp(1.1rem, 2.4vw, 1.85rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  overflow-x: clip;
+}
+
+.velve-contact__header {
+  text-align: center;
+  max-width: 48rem;
+  margin-inline: auto;
+  margin-bottom: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.velve-contact__eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-contact__heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 4.4vw, 4.15rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  color: var(--color-crimson);
+  padding: 0.06em 0.2em 0.1em 0.14em;
+  white-space: nowrap;
+}
+
+.velve-contact__tagline {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+  color: var(--color-crimson-82);
+}
+
+/* Static two-column editorial composition: photograph left, ivory letter form right */
+.velve-contact__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4.2vw, 4.25rem);
+}
+
+.velve-contact__photo-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.velve-contact__photo-wrap {
+  position: relative;
+  width: min(560px, 100%);
+  aspect-ratio: 1315 / 863;
+  /* Softly feather perimeter into the warm ivory background with no visible rectangular edge */
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 84% at 50% 50%,
+    #000 62%,
+    rgba(0, 0, 0, 0.82) 78%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 84% at 50% 50%,
+    #000 62%,
+    rgba(0, 0, 0, 0.82) 78%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
+}
+
+.velve-contact__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Static Ivory Letter Form */
+.velve-contact__letter-col {
+  position: relative;
+}
+
+.velve-letter {
+  padding: clamp(0.5rem, 1.5vw, 1rem) 0;
+}
+
+.velve-letter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.velve-letter__intro {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--color-crimson-82);
+}
+
+.velve-letter__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.velve-letter__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.velve-letter__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-letter__input,
+.velve-letter__select,
+.velve-letter__textarea {
+  width: 100%;
+  padding: 0.45rem 0 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-crimson-24);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--color-crimson);
+  outline: none;
+  transition: border-color 0.3s var(--ease-editorial);
+}
+
+.velve-letter__select {
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-crimson) 50%),
+    linear-gradient(135deg, var(--color-crimson) 50%, transparent 50%);
+  background-position:
+    calc(100% - 10px) 55%,
+    calc(100% - 5px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 1.5rem;
+}
+
+.velve-letter__select option {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.velve-letter__textarea {
+  resize: vertical;
+  min-height: 76px;
+  line-height: 1.55;
+}
+
+.velve-letter__input::placeholder,
+.velve-letter__textarea::placeholder {
+  color: var(--color-crimson-65);
+  font-style: italic;
+}
+
+.velve-letter__input:focus,
+.velve-letter__select:focus,
+.velve-letter__textarea:focus,
+.velve-letter__input[aria-invalid='true'],
+.velve-letter__select[aria-invalid='true'],
+.velve-letter__textarea[aria-invalid='true'] {
+  border-bottom-color: var(--color-crimson);
+}
+
+.velve-letter__error {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--color-crimson);
+}
+
+.velve-letter__actions {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.velve-letter__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.88rem 2.2rem;
+  border-radius: 9999px;
+  background-color: var(--color-crimson);
+  border: 1px solid var(--color-crimson);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial);
+}
+
+.velve-letter__submit:hover,
+.velve-letter__submit:focus-visible {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.velve-letter__demo-hint {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--color-crimson-65);
+}
+
+.velve-letter__demo-notice {
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-crimson-24);
+}
+
+.velve-letter__demo-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--color-crimson);
+}
+
+.velve-letter__demo-copy {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-crimson-82);
+}
+
+/* Compact studio contact details */
+.velve-contact__details {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(1.5rem, 2.8vw, 2.15rem);
+  border-top: 1px solid var(--color-crimson-14);
+}
+
+.velve-contact__details-heading {
+  margin: 0 0 1.15rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-crimson-65);
+}
+
+.velve-contact__details-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem 1.4rem;
+  text-align: center;
+}
+
+.velve-contact__detail-label {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-crimson-65);
+}
+
+.velve-contact__detail-value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-crimson);
+  overflow-wrap: anywhere;
+}
+
+.velve-contact__detail-link {
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease-editorial);
+}
+
+.velve-contact__detail-link:hover,
+.velve-contact__detail-link:focus-visible {
+  border-bottom-color: var(--color-crimson);
+}
+
+@media (max-width: 1024px) {
+  .velve-contact__details-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .velve-contact__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .velve-contact__photo-wrap {
+    width: min(500px, 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .velve-contact__heading {
+    white-space: normal;
+    font-size: clamp(2.25rem, 9.8vw, 3.35rem);
+  }
+
+  .velve-letter__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .velve-letter__submit {
+    width: 100%;
+  }
+
+  .velve-contact__details-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-letter__input,
+  .velve-letter__select,
+  .velve-letter__textarea,
+  .velve-letter__submit,
+  .velve-contact__detail-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,31 @@
+.crimson-silhouette {
+  margin: 0;
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.crimson-silhouette__stage {
+  position: relative;
+  width: 100%;
+  /* Give aura room on left/top/right while clipping cleanly at lower blazer edge */
+  clip-path: inset(-18% -18% 0% -18%);
+}
+
+.crimson-silhouette__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.crimson-silhouette__img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+}

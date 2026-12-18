@@ -1,0 +1,237 @@
+.velve-ribbon-section {
+  background-color: var(--color-ivory);
+  /* Compact 40-60px desktop separation from founder section */
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.velve-ribbon-section__header {
+  text-align: center;
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+
+.velve-ribbon-section__heading {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(2.9rem, 4.9vw, 4.45rem);
+  line-height: 1.1;
+  color: var(--color-crimson);
+  padding-inline: 0.2em;
+}
+
+.velve-ribbon-section__subtitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+  letter-spacing: 0.16em;
+  color: var(--color-crimson-82);
+}
+
+/* Desktop Horizontal Ribbon Stage */
+.velve-ribbon-desktop {
+  display: block;
+  padding-block: 122px 124px;
+}
+
+.velve-ribbon-desktop__canvas {
+  position: relative;
+  width: 100%;
+  height: 170px;
+}
+
+.velve-ribbon-desktop__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Exact percentage alignment directly on the 170px ribbon centerline */
+.velve-ribbon-item {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 24%;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.velve-ribbon-item__marker {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background-color: var(--color-ivory);
+  border: 3px solid var(--color-crimson);
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease-editorial);
+  z-index: 3;
+}
+
+.velve-ribbon-item__content {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.velve-ribbon-item--above .velve-ribbon-item__content {
+  bottom: 22px;
+}
+
+.velve-ribbon-item--below .velve-ribbon-item__content {
+  top: 22px;
+}
+
+/* Prominent serif year */
+.velve-ribbon-item__year {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(2.15rem, 3.1vw, 2.85rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-crimson);
+}
+
+/* "The Art of" serif italic for chapter title */
+.velve-ribbon-item__title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.65vw, 1.52rem);
+  line-height: 1.18;
+  color: var(--color-crimson);
+  transform-origin: center center;
+  transition: transform 0.4s var(--ease-editorial);
+}
+
+.velve-ribbon-item__text {
+  margin: 0 auto;
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.96rem, 1.08vw, 1.05rem);
+  line-height: 1.42;
+  color: var(--color-crimson-82);
+}
+
+/* Subtle hover enlargement on chapter title & milestone marker */
+@media (hover: hover) and (pointer: fine) {
+  .velve-ribbon-item:hover .velve-ribbon-item__title {
+    transform: scale(1.07);
+  }
+
+  .velve-ribbon-item:hover .velve-ribbon-item__marker {
+    transform: translate(-50%, -50%) scale(1.36);
+  }
+}
+
+/* Mobile Vertical Ribbon Layout */
+.velve-ribbon-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .velve-ribbon-section {
+    /* ~24-32px visual separation on mobile from founder section */
+    padding-top: 0.95rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .velve-ribbon-section__header {
+    text-align: left;
+    margin-bottom: 1.5rem;
+  }
+
+  .velve-ribbon-section__heading {
+    font-size: clamp(2.45rem, 9.5vw, 3.35rem);
+    padding-inline: 0;
+  }
+
+  .velve-ribbon-desktop {
+    display: none;
+  }
+
+  .velve-ribbon-mobile {
+    display: block;
+    position: relative;
+    min-height: 540px;
+  }
+
+  .velve-ribbon-mobile__svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 64px;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .velve-ribbon-mobile__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 540px;
+    padding-block: 36px;
+  }
+
+  .velve-ribbon-mobile__item {
+    position: relative;
+    padding-left: 84px;
+  }
+
+  .velve-ribbon-mobile__marker {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--color-ivory);
+    border: 2.5px solid var(--color-crimson);
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+
+  .velve-ribbon-mobile__content {
+    text-align: left;
+  }
+
+  .velve-ribbon-mobile__content .velve-ribbon-item__text {
+    margin: 0;
+    max-width: 28ch;
+  }
+}
+
+@media (max-width: 374px) {
+  .velve-ribbon-mobile__svg {
+    width: 54px;
+  }
+
+  .velve-ribbon-mobile__item {
+    padding-left: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-ribbon-item__marker,
+  .velve-ribbon-item__title {
+    transition: none;
+  }
+}

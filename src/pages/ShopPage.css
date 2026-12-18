@@ -1,0 +1,271 @@
+.velve-shop {
+  background-color: var(--color-ivory);
+  min-height: calc(100svh - var(--header-height));
+  padding-top: clamp(1.35rem, 3vw, 2.25rem);
+  padding-bottom: clamp(3.25rem, 6vw, 5rem);
+}
+
+.velve-shop__header {
+  text-align: center;
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.velve-shop__eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-shop__heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(3.3rem, 5.6vw, 5.15rem);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  color: var(--color-crimson);
+  padding: 0.08em 0.24em 0.14em 0.18em;
+}
+
+.velve-shop__tagline {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.28vw, 1.15rem);
+  color: var(--color-crimson-82);
+}
+
+/* Minimal horizontal category filter */
+.velve-shop__filters {
+  margin-top: clamp(1.35rem, 2.5vw, 1.95rem);
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--color-crimson-14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 2.6vw, 2.35rem);
+}
+
+.velve-shop__filter {
+  position: relative;
+  padding-block: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-crimson-65);
+  transition: color 0.3s var(--ease-editorial);
+}
+
+.velve-shop__filter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.25px;
+  background-color: var(--color-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.velve-shop__filter:hover,
+.velve-shop__filter:focus-visible,
+.velve-shop__filter.is-active {
+  color: var(--color-crimson);
+}
+
+.velve-shop__filter.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 4-column desktop / 2-column mobile luxury editorial grid */
+.velve-shop__grid {
+  margin-top: clamp(1.75rem, 3.2vw, 2.6rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.8vw, 2.4rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+/* Frameless card on ivory that transitions cleanly into signature crimson on hover */
+.velve-shop-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.65rem, 1.2vw, 1rem);
+  background-color: var(--color-ivory);
+  transition:
+    background-color 320ms var(--ease-editorial),
+    color 320ms var(--ease-editorial);
+}
+
+.velve-shop-card__visual-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: transparent;
+  text-align: center;
+}
+
+.velve-shop-card__media-scale {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.velve-shop-card:hover .velve-shop-card__media-scale,
+.velve-shop-card:focus-within .velve-shop-card__media-scale {
+  transform: scale(1.06);
+}
+
+.velve-shop-card__quickview-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  padding: 0.22rem 0.65rem;
+  background-color: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  border-bottom: 1px solid rgba(250, 245, 237, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 300ms var(--ease-editorial);
+}
+
+.velve-shop-card:hover .velve-shop-card__quickview-hint,
+.velve-shop-card:focus-within .velve-shop-card__quickview-hint {
+  opacity: 1;
+}
+
+.velve-shop-card__meta {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.velve-shop-card__info {
+  min-width: 0;
+  text-align: left;
+}
+
+.velve-shop-card__name-btn {
+  display: block;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.32vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-crimson);
+  transition: color 320ms var(--ease-editorial);
+}
+
+.velve-shop-card__type {
+  margin: 0.18rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--color-crimson-82);
+  transition: color 320ms var(--ease-editorial);
+}
+
+.velve-shop-card__price {
+  margin: 0.42rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--color-crimson);
+  transition: color 320ms var(--ease-editorial);
+}
+
+.velve-shop-card__bag-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-crimson);
+  transition: color 320ms var(--ease-editorial), opacity 250ms var(--ease-editorial);
+}
+
+.velve-shop-card__bag-btn:hover {
+  opacity: 0.72;
+}
+
+/* Full-card signature crimson hover with ivory text & icons */
+.velve-shop-card:hover,
+.velve-shop-card:focus-within {
+  background-color: var(--color-crimson);
+}
+
+.velve-shop-card:hover .velve-shop-card__name-btn,
+.velve-shop-card:focus-within .velve-shop-card__name-btn,
+.velve-shop-card:hover .velve-shop-card__type,
+.velve-shop-card:focus-within .velve-shop-card__type,
+.velve-shop-card:hover .velve-shop-card__price,
+.velve-shop-card:focus-within .velve-shop-card__price,
+.velve-shop-card:hover .velve-shop-card__bag-btn,
+.velve-shop-card:focus-within .velve-shop-card__bag-btn {
+  color: var(--color-ivory);
+}
+
+@media (max-width: 1024px) {
+  .velve-shop__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .velve-shop__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem 0.65rem;
+  }
+
+  .velve-shop-card {
+    padding: 0.5rem;
+  }
+
+  .velve-shop__heading {
+    font-size: clamp(2.65rem, 10.8vw, 3.7rem);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .velve-shop-card__quickview-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-shop__filter,
+  .velve-shop__filter::after,
+  .velve-shop-card,
+  .velve-shop-card__media-scale,
+  .velve-shop-card__quickview-hint,
+  .velve-shop-card__name-btn,
+  .velve-shop-card__type,
+  .velve-shop-card__price,
+  .velve-shop-card__bag-btn {
+    transition: none;
+  }
+}

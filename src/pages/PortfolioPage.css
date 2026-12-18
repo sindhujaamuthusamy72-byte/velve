@@ -1,0 +1,80 @@
+.velve-portfolio {
+  background-color: var(--color-ivory);
+  min-height: calc(100svh - var(--header-height));
+  padding-top: clamp(1rem, 2.2vh, 1.75rem);
+  padding-bottom: clamp(1.75rem, 3.2vh, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow-x: clip;
+}
+
+.velve-portfolio__header {
+  text-align: center;
+  padding-inline: var(--gutter-x);
+  margin-bottom: clamp(0.4rem, 1vh, 0.85rem);
+}
+
+.velve-portfolio__eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-portfolio__heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(3.35rem, 5.8vw, 5.4rem);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  color: var(--color-crimson);
+  padding: 0.08em 0.24em 0.14em 0.18em;
+}
+
+.velve-portfolio__exhibition {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.velve-portfolio__tagline {
+  margin: clamp(0.9rem, 1.8vh, 1.45rem) 0 0;
+  padding-inline: var(--gutter-x);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+  letter-spacing: 0.01em;
+  color: var(--color-crimson-82);
+  text-align: center;
+}
+
+@media (max-height: 760px) and (min-width: 1024px) {
+  .velve-portfolio {
+    padding-top: 0.7rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .velve-portfolio__heading {
+    font-size: clamp(2.9rem, 4.6vw, 4.3rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .velve-portfolio {
+    padding-top: 0.85rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .velve-portfolio__heading {
+    font-size: clamp(2.85rem, 11.5vw, 3.85rem);
+  }
+}

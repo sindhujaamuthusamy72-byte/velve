@@ -1,0 +1,386 @@
+.velve-booking-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background-color: var(--color-ivory);
+  overflow-y: auto;
+  overflow-x: clip;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 320ms var(--ease-editorial),
+    visibility 320ms var(--ease-editorial);
+}
+
+.velve-booking-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.velve-booking-overlay__inner {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: clamp(1.15rem, 2.4vw, 1.85rem) var(--gutter-x) clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Minimal top bar inside overlay: VELVÉ wordmark left, close X right */
+.velve-booking-overlay__topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(0.75rem, 1.8vh, 1.35rem);
+}
+
+.velve-booking-overlay__brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  line-height: 1;
+  color: var(--color-crimson);
+  text-transform: uppercase;
+}
+
+.velve-booking-overlay__close {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-crimson);
+  transition: opacity 250ms var(--ease-editorial);
+}
+
+.velve-booking-overlay__close:hover,
+.velve-booking-overlay__close:focus-visible {
+  opacity: 0.68;
+}
+
+/* Desktop split: 62% form left, 38% stationary crimson rose right */
+.velve-booking-overlay__layout {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+.velve-booking-overlay__form-col {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+}
+
+.velve-booking-overlay__eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-booking-overlay__heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(3.1rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  color: var(--color-crimson);
+  padding: 0.04em 0.16em 0.08em 0.02em;
+}
+
+.velve-booking-overlay__tagline {
+  margin: 0.15rem 0 clamp(1.25rem, 2.4vh, 1.85rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+  color: var(--color-crimson-82);
+}
+
+.velve-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.5vh, 1.15rem);
+}
+
+.velve-booking-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.velve-booking-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.velve-booking-form__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-booking-form__input,
+.velve-booking-form__select,
+.velve-booking-form__textarea {
+  width: 100%;
+  padding: 0.42rem 0 0.48rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-crimson-24);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.03rem;
+  font-weight: 400;
+  color: var(--color-crimson);
+  outline: none;
+  transition: border-color 280ms var(--ease-editorial);
+}
+
+.velve-booking-form__select {
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-crimson) 50%),
+    linear-gradient(135deg, var(--color-crimson) 50%, transparent 50%);
+  background-position:
+    calc(100% - 10px) 54%,
+    calc(100% - 5px) 54%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 1.5rem;
+}
+
+.velve-booking-form__select option {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.velve-booking-form__textarea {
+  resize: vertical;
+  min-height: 52px;
+  line-height: 1.5;
+}
+
+.velve-booking-form__input::placeholder,
+.velve-booking-form__textarea::placeholder {
+  color: var(--color-crimson-65);
+  font-style: italic;
+}
+
+.velve-booking-form__input:focus,
+.velve-booking-form__select:focus,
+.velve-booking-form__textarea:focus,
+.velve-booking-form__input[aria-invalid='true'],
+.velve-booking-form__select[aria-invalid='true'] {
+  border-bottom-color: var(--color-crimson);
+}
+
+.velve-booking-form__error {
+  margin: 0.08rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--color-crimson);
+}
+
+.velve-booking-form__actions {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.velve-booking-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  padding: 0.88rem 2.25rem;
+  border-radius: 9999px;
+  background-color: var(--color-crimson);
+  border: 1px solid var(--color-crimson);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color 320ms var(--ease-editorial),
+    color 320ms var(--ease-editorial);
+}
+
+.velve-booking-form__submit:hover,
+.velve-booking-form__submit:focus-visible {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.velve-booking-form__subject {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--color-crimson-82);
+}
+
+/* Demonstration submission summary */
+.velve-booking-summary {
+  padding-block: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.velve-booking-summary__eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-crimson-65);
+}
+
+.velve-booking-summary__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--color-crimson);
+}
+
+.velve-booking-summary__details {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-crimson-82);
+}
+
+.velve-booking-summary__note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-crimson-65);
+}
+
+.velve-booking-summary__reset {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+  border-bottom: 1px solid var(--color-crimson);
+}
+
+/* Desktop Right: Stationary full-height crimson rose blended seamlessly into ivory */
+.velve-booking-overlay__rose-col {
+  position: relative;
+  z-index: 1;
+  height: clamp(500px, 84svh, 820px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.velve-booking-overlay__rose-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Mobile & Tablet: Softly faded half-cropped rose behind the form along right viewport edge */
+@media (max-width: 900px) {
+  .velve-booking-overlay__layout {
+    display: block;
+  }
+
+  .velve-booking-overlay__form-col {
+    max-width: 100%;
+  }
+
+  .velve-booking-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .velve-booking-form__actions {
+    align-items: stretch;
+  }
+
+  .velve-booking-form__submit {
+    width: 100%;
+  }
+
+  .velve-booking-form__subject {
+    text-align: center;
+  }
+
+  .velve-booking-overlay__rose-col {
+    position: fixed;
+    top: 10svh;
+    right: 0;
+    height: 82svh;
+    width: auto;
+    z-index: 0;
+    opacity: 0.18;
+    transform: translateX(46%);
+    pointer-events: none;
+  }
+
+  .velve-booking-overlay__rose-img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .velve-booking-overlay__heading {
+    font-size: clamp(2.8rem, 11.5vw, 3.65rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-booking-overlay,
+  .velve-booking-overlay__close,
+  .velve-booking-form__input,
+  .velve-booking-form__select,
+  .velve-booking-form__textarea,
+  .velve-booking-form__submit {
+    transition: none;
+  }
+}

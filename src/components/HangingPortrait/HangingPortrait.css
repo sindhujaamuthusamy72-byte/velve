@@ -1,0 +1,99 @@
+.velve-hanging {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.velve-hanging__pendulum {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 0px;
+  will-change: transform;
+}
+
+.velve-hanging__threads {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.velve-hanging__perspective {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--stem-desktop) + 42px);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.velve-hanging__card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: pan-y;
+  box-shadow: 0 14px 28px rgba(101, 13, 36, 0.11);
+  transition: box-shadow 0.45s var(--ease-editorial);
+}
+
+.velve-hanging__card:hover,
+.velve-hanging.is-selected .velve-hanging__card {
+  box-shadow: 0 22px 42px rgba(101, 13, 36, 0.18);
+}
+
+.velve-hanging.is-picked-up .velve-hanging__card {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.velve-hanging__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.velve-hanging__label {
+  margin: 1.05rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.4vw, 1.32rem);
+  line-height: 1.25;
+  color: var(--color-crimson);
+  text-align: center;
+  transition: opacity 0.35s var(--ease-editorial);
+}
+
+@media (max-width: 900px) {
+  .velve-hanging__perspective {
+    padding-top: calc(var(--stem-mobile) + 28px);
+  }
+
+  .velve-hanging__label {
+    margin-top: 0.75rem;
+    font-size: clamp(1.02rem, 3.8vw, 1.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-hanging__card,
+  .velve-hanging__label {
+    transition: none;
+  }
+}

@@ -1,0 +1,33 @@
+:root {
+  /* Strict two-color brand palette: Signature Crimson Red + Warm Ivory */
+  --color-crimson: #a80614;
+  --color-ivory: #faf5ed;
+
+  /* Opacity derivations strictly from #A80614 */
+  --color-crimson-90: rgba(168, 6, 20, 0.9);
+  --color-crimson-82: rgba(168, 6, 20, 0.82);
+  --color-crimson-65: rgba(168, 6, 20, 0.65);
+  --color-crimson-24: rgba(168, 6, 20, 0.24);
+  --color-crimson-14: rgba(168, 6, 20, 0.14);
+
+  /* Semantic aliases preserved for existing component styles */
+  --color-burgundy: var(--color-crimson);
+  --color-burgundy-90: var(--color-crimson-90);
+  --color-burgundy-78: var(--color-crimson-82);
+  --color-burgundy-60: var(--color-crimson-65);
+  --color-burgundy-22: var(--color-crimson-24);
+  --color-burgundy-12: var(--color-crimson-14);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1440px;
+  --gutter-x: clamp(1.5rem, 4.5vw, 4.75rem);
+  --header-height: 76px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

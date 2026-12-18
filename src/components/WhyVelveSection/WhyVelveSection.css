@@ -1,0 +1,278 @@
+.velve-why {
+  background-color: var(--color-ivory);
+  height: calc(100svh - var(--header-height));
+  min-height: 580px;
+  padding-top: clamp(0.75rem, 1.8vh, 1.45rem);
+  padding-bottom: clamp(1rem, 2.4vh, 1.9rem);
+  overflow: hidden;
+}
+
+.velve-why__inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.75rem, 1.8vh, 1.45rem);
+}
+
+/* Upper 65–70%: eyebrow + perfume photograph + promotional content */
+.velve-why__upper {
+  flex: 1 1 67%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.velve-why__eyebrow {
+  margin: 0 0 clamp(0.5rem, 1.3vh, 1rem);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-why__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+}
+
+.velve-why__bottle-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.velve-why__bottle-wrap {
+  position: relative;
+  width: min(390px, 46svh, 100%);
+  aspect-ratio: 747 / 750;
+  will-change: transform, opacity;
+  /* Soft radial mask dissolves outer studio background seamlessly into warm ivory */
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 74% at 48% 50%,
+    #000 52%,
+    rgba(0, 0, 0, 0.78) 68%,
+    rgba(0, 0, 0, 0.28) 84%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 74% at 48% 50%,
+    #000 52%,
+    rgba(0, 0, 0, 0.78) 68%,
+    rgba(0, 0, 0, 0.28) 84%,
+    transparent 98%
+  );
+}
+
+.velve-why__bottle-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.velve-why__copy-col {
+  max-width: 34rem;
+}
+
+.velve-why__heading {
+  margin: 0 0 clamp(0.7rem, 1.5vh, 1.15rem);
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(2.65rem, 4.5vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  color: var(--color-crimson);
+  padding: 0.04em 0.16em 0.1em 0.02em;
+  will-change: transform, opacity;
+}
+
+.velve-why__lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.35rem, 0.9vh, 0.65rem);
+}
+
+.velve-why__line {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.48;
+  color: var(--color-crimson-82);
+  will-change: transform, opacity;
+}
+
+/* Lower 30–35%: Three horizontally aligned equal-sized promise boxes */
+.velve-why__lower {
+  flex: 0 0 auto;
+}
+
+.velve-why__promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+}
+
+.velve-why__promise {
+  appearance: none;
+  width: 100%;
+  padding: clamp(0.95rem, 1.9vh, 1.45rem) clamp(1rem, 1.8vw, 1.5rem);
+  border: 1px solid var(--color-crimson-24);
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition:
+    background-color 300ms var(--ease-editorial),
+    border-color 300ms var(--ease-editorial),
+    color 300ms var(--ease-editorial);
+}
+
+.velve-why__promise-icon {
+  color: var(--color-crimson);
+  margin-bottom: clamp(0.45rem, 1vh, 0.7rem);
+  transition: color 300ms var(--ease-editorial);
+}
+
+.velve-why__promise-title {
+  margin: 0 0 0.22rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 1.28vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--color-crimson);
+  transition: color 300ms var(--ease-editorial);
+}
+
+.velve-why__promise-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.42;
+  color: var(--color-crimson-82);
+  transition: color 300ms var(--ease-editorial);
+}
+
+/* Signature crimson hover & active touch state */
+.velve-why__promise:hover,
+.velve-why__promise:focus-visible,
+.velve-why__promise.is-active {
+  background-color: var(--color-crimson);
+  border-color: var(--color-crimson);
+  color: var(--color-ivory);
+}
+
+.velve-why__promise:hover .velve-why__promise-icon,
+.velve-why__promise:focus-visible .velve-why__promise-icon,
+.velve-why__promise.is-active .velve-why__promise-icon,
+.velve-why__promise:hover .velve-why__promise-title,
+.velve-why__promise:focus-visible .velve-why__promise-title,
+.velve-why__promise.is-active .velve-why__promise-title,
+.velve-why__promise:hover .velve-why__promise-sub,
+.velve-why__promise:focus-visible .velve-why__promise-sub,
+.velve-why__promise.is-active .velve-why__promise-sub {
+  color: var(--color-ivory);
+}
+
+/* Compact laptop height safeguard (e.g., 1366x768) */
+@media (max-height: 790px) and (min-width: 901px) {
+  .velve-why {
+    padding-top: 0.65rem;
+    padding-bottom: 0.95rem;
+  }
+
+  .velve-why__eyebrow {
+    margin-bottom: 0.45rem;
+  }
+
+  .velve-why__bottle-wrap {
+    width: min(330px, 43svh, 100%);
+  }
+
+  .velve-why__heading {
+    font-size: clamp(2.45rem, 4vw, 3.6rem);
+    margin-bottom: 0.55rem;
+  }
+
+  .velve-why__promise {
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* Mobile & Tablet: Natural vertical scrolling, bottle centred above promotional content */
+@media (max-width: 900px) {
+  .velve-why {
+    height: auto;
+    min-height: calc(100svh - var(--header-height));
+    padding-top: 1.25rem;
+    padding-bottom: 2.75rem;
+    overflow: visible;
+  }
+
+  .velve-why__inner {
+    height: auto;
+    gap: 1.85rem;
+  }
+
+  .velve-why__upper {
+    flex: none;
+  }
+
+  .velve-why__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+    text-align: center;
+  }
+
+  .velve-why__bottle-wrap {
+    width: min(320px, 82vw);
+  }
+
+  .velve-why__copy-col {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .velve-why__heading {
+    padding-inline: 0.16em;
+  }
+
+  .velve-why__promises {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .velve-why__heading {
+    font-size: clamp(2.55rem, 10.6vw, 3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-why__promise,
+  .velve-why__promise-icon,
+  .velve-why__promise-title,
+  .velve-why__promise-sub {
+    transition: none;
+  }
+}

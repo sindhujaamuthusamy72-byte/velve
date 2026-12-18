@@ -1,0 +1,283 @@
+.velve-quickview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(168, 6, 20, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--ease-editorial),
+    visibility 0.35s var(--ease-editorial);
+}
+
+.velve-quickview-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.velve-quickview {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  width: min(460px, 100vw);
+  background-color: var(--color-ivory);
+  border-left: 1px solid var(--color-crimson-14);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.42s var(--ease-editorial),
+    visibility 0.42s var(--ease-editorial);
+}
+
+.velve-quickview.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.velve-quickview__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.35rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-crimson-14);
+}
+
+.velve-quickview__eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-crimson-65);
+}
+
+.velve-quickview__close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-crimson);
+  transition: opacity 0.25s var(--ease-editorial);
+}
+
+.velve-quickview__close:hover {
+  opacity: 0.68;
+}
+
+.velve-quickview__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem clamp(1.35rem, 3vw, 2rem) 2.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.velve-quickview__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 340px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.velve-quickview__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.8vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-crimson);
+}
+
+.velve-quickview__type {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-crimson-82);
+}
+
+.velve-quickview__price {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-crimson);
+}
+
+.velve-quickview__desc {
+  margin: 1rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--color-crimson-82);
+}
+
+.velve-quickview__shades {
+  margin-top: 1.5rem;
+}
+
+.velve-quickview__label {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-quickview__label strong {
+  font-weight: 500;
+  color: var(--color-crimson);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-left: 0.35rem;
+}
+
+.velve-quickview__swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.velve-quickview__swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  padding: 2px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.25s var(--ease-editorial),
+    transform 0.25s var(--ease-editorial);
+}
+
+.velve-quickview__swatch.is-selected {
+  border-color: var(--color-crimson);
+  transform: scale(1.06);
+}
+
+.velve-quickview__swatch-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  border: 1px solid var(--color-crimson-14);
+}
+
+.velve-quickview__qty-row {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.velve-quickview__qty-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-quickview__qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-crimson-24);
+}
+
+.velve-quickview__qty-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-crimson);
+  transition: background-color 0.25s var(--ease-editorial);
+}
+
+.velve-quickview__qty-btn:hover:not(:disabled) {
+  background-color: var(--color-crimson-14);
+}
+
+.velve-quickview__qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.velve-quickview__qty-value {
+  min-width: 2.25rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--color-crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.velve-quickview__actions {
+  margin-top: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.velve-quickview__add {
+  width: 100%;
+  padding: 0.96rem 1.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-crimson);
+  border: 1px solid var(--color-crimson);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial);
+}
+
+.velve-quickview__add:hover,
+.velve-quickview__add:focus-visible {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.velve-quickview__view-bag {
+  align-self: center;
+  padding: 0.35rem 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+  border-bottom: 1px solid var(--color-crimson);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-quickview-backdrop,
+  .velve-quickview,
+  .velve-quickview__close,
+  .velve-quickview__swatch,
+  .velve-quickview__qty-btn,
+  .velve-quickview__add {
+    transition: none;
+  }
+}

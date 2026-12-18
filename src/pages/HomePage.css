@@ -1,0 +1,33 @@
+.velve-atelier-pause {
+  background-color: var(--color-ivory);
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(4.5rem, 9vw, 8rem);
+}
+
+.velve-atelier-pause__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.velve-atelier-pause__rule {
+  display: block;
+  width: 1px;
+  height: clamp(3rem, 6vw, 4.75rem);
+  background-color: var(--color-burgundy-22);
+}
+
+.velve-atelier-pause__signature {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-burgundy);
+}
+
+.velve-atelier-pause__signature em {
+  font-style: italic;
+  font-weight: 400;
+}

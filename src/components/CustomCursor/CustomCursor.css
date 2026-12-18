@@ -1,0 +1,59 @@
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.velve-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.velve-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-crimson);
+  /* Ivory hairline ensures visibility over crimson fabric and buttons while remaining invisible on #FAF5ED */
+  box-shadow: 0 0 0 1.25px var(--color-ivory);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
+}
+
+.velve-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.25px solid var(--color-crimson);
+  box-shadow: 0 0 0 1px rgba(250, 245, 237, 0.85);
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+  transition:
+    width 0.35s var(--ease-editorial),
+    height 0.35s var(--ease-editorial),
+    opacity 0.25s ease;
+}
+
+.velve-cursor__ring[data-state='image'] {
+  width: 46px;
+  height: 46px;
+}
+
+.velve-cursor__ring[data-state='product'] {
+  width: 56px;
+  height: 56px;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .velve-cursor {
+    display: none !important;
+  }
+}

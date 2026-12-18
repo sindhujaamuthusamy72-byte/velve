@@ -1,0 +1,465 @@
+.unfolding-lookbook {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.unfolding-lookbook__backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-ivory);
+  z-index: 0;
+}
+
+/* Desktop Decorative Floral & Flowing Crimson Silk Framing (behind portraits) */
+.unfolding-lookbook__decor {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.unfolding-lookbook__decor-cluster {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.unfolding-lookbook__decor-cluster--left {
+  top: -8px;
+  left: -2.2vw;
+  width: clamp(340px, 31vw, 490px);
+  aspect-ratio: 625 / 535;
+}
+
+.unfolding-lookbook__decor-cluster--right {
+  bottom: -8px;
+  right: -2.2vw;
+  width: clamp(420px, 38vw, 600px);
+  aspect-ratio: 842 / 533;
+}
+
+.unfolding-lookbook__silk,
+.unfolding-lookbook__flower {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.unfolding-lookbook__silk {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  will-change: transform;
+}
+
+.unfolding-lookbook__flower--left {
+  top: 0;
+  left: 0;
+  width: 46.4%;
+  z-index: 2;
+}
+
+.unfolding-lookbook__flower--right {
+  top: 29.08%;
+  left: 62.95%;
+  width: 37.05%;
+  z-index: 2;
+}
+
+.unfolding-lookbook__shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(0.85rem, 1.6vw, 1.25rem) var(--gutter-x) clamp(1rem, 1.8vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.unfolding-lookbook__close {
+  position: fixed;
+  top: clamp(1rem, 2.5vw, 1.85rem);
+  right: clamp(1rem, 3vw, 2.5rem);
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-crimson);
+  border: 1px solid var(--color-crimson-24);
+  background-color: var(--color-ivory);
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial);
+}
+
+.unfolding-lookbook__close:hover,
+.unfolding-lookbook__close:focus-visible {
+  background-color: var(--color-crimson);
+  color: var(--color-ivory);
+  border-color: var(--color-crimson);
+}
+
+.unfolding-lookbook__header {
+  text-align: center;
+  margin-bottom: clamp(0.55rem, 1vw, 0.85rem);
+}
+
+.unfolding-lookbook__eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.unfolding-lookbook__heading {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 4.6vw, 4.35rem);
+  line-height: 1.04;
+  color: var(--color-crimson);
+  padding-inline: 0.2em;
+}
+
+/* Compact Centered 5-Portrait Editorial Collage Stage (~63% desktop viewport width) */
+.unfolding-lookbook__stage {
+  --tile-supporting-w: clamp(164px, 14.1vw, 202px);
+  --tile-center-w: clamp(360px, 31.6vw, 456px);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'upper-left  center upper-right'
+    'lower-left  center lower-right';
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(22px, 1.9vw, 28px);
+  row-gap: clamp(16px, 1.4vw, 20px);
+}
+
+.unfolding-lookbook__slot {
+  width: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.unfolding-lookbook__slot--upper-left {
+  grid-area: upper-left;
+  align-self: end;
+}
+
+.unfolding-lookbook__slot--lower-left {
+  grid-area: lower-left;
+  align-self: start;
+}
+
+.unfolding-lookbook__slot--center {
+  grid-area: center;
+  align-self: center;
+  z-index: 6;
+}
+
+.unfolding-lookbook__slot--upper-right {
+  grid-area: upper-right;
+  align-self: end;
+}
+
+.unfolding-lookbook__slot--lower-right {
+  grid-area: lower-right;
+  align-self: start;
+}
+
+.unfolding-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.unfolding-tile--center {
+  width: var(--tile-center-w);
+  z-index: 6;
+}
+
+.unfolding-tile--supporting {
+  width: var(--tile-supporting-w);
+  z-index: 3;
+}
+
+.unfolding-tile__perspective {
+  width: 100%;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.unfolding-tile__card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: pan-y;
+  box-shadow: 0 14px 30px rgba(101, 13, 36, 0.12);
+  transition: box-shadow 0.4s var(--ease-editorial);
+}
+
+.unfolding-tile--supporting .unfolding-tile__card:hover {
+  box-shadow: 0 22px 42px rgba(101, 13, 36, 0.2);
+}
+
+.unfolding-tile__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.unfolding-tile__caption {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.06rem, 1.26vw, 1.24rem);
+  line-height: 1.24;
+  color: var(--color-crimson);
+  text-align: center;
+}
+
+.unfolding-tile--center .unfolding-tile__caption {
+  margin-top: 0.58rem;
+  font-size: clamp(1.24rem, 1.48vw, 1.46rem);
+}
+
+/* Footer tagline + Booking CTA */
+.unfolding-lookbook__footer {
+  margin-top: clamp(0.75rem, 1.4vw, 1.15rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+}
+
+.unfolding-lookbook__tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.38vw, 1.32rem);
+  color: var(--color-crimson-82);
+}
+
+.unfolding-lookbook__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.9rem 2.1rem;
+  border-radius: 9999px;
+  background-color: var(--color-crimson);
+  border: 1px solid var(--color-crimson);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.4s var(--ease-editorial),
+    color 0.4s var(--ease-editorial);
+}
+
+.unfolding-lookbook__cta svg {
+  transition: transform 0.4s var(--ease-editorial);
+}
+
+.unfolding-lookbook__cta:hover,
+.unfolding-lookbook__cta:focus-visible {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.unfolding-lookbook__cta:hover svg,
+.unfolding-lookbook__cta:focus-visible svg {
+  transform: translateX(5px);
+}
+
+/* Compact laptop height adjustment so all 5 enlarged portraits + CTA fit cleanly */
+@media (max-height: 850px) and (min-width: 901px) {
+  .unfolding-lookbook__shell {
+    padding-block: 0.75rem 0.9rem;
+  }
+
+  .unfolding-lookbook__header {
+    margin-bottom: 0.45rem;
+  }
+
+  .unfolding-lookbook__heading {
+    font-size: clamp(2.45rem, 3.6vw, 3.35rem);
+  }
+
+  .unfolding-lookbook__stage {
+    --tile-supporting-w: clamp(134px, 19vh, 174px);
+    --tile-center-w: calc(var(--tile-supporting-w) * 2.24);
+    column-gap: 22px;
+    row-gap: 16px;
+  }
+
+  .unfolding-lookbook__footer {
+    margin-top: 0.6rem;
+    gap: 0.52rem;
+  }
+}
+
+/* Mobile & Tablet: Swipeable stacked photograph deck */
+.unfolding-mobile-deck {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .unfolding-lookbook__decor,
+  .unfolding-lookbook__stage {
+    display: none;
+  }
+
+  .unfolding-lookbook__shell {
+    justify-content: center;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .unfolding-lookbook__header {
+    margin-bottom: 1.1rem;
+    padding-inline: 2.25rem;
+  }
+
+  .unfolding-mobile-deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .unfolding-mobile-deck__stack {
+    position: relative;
+    width: min(265px, 68vw);
+    aspect-ratio: 3 / 4;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .unfolding-mobile-deck__stack.is-swiping {
+    cursor: grabbing;
+  }
+
+  .unfolding-mobile-deck__card {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    background-color: var(--color-ivory);
+    box-shadow: 0 14px 28px rgba(101, 13, 36, 0.14);
+    transition:
+      transform 0.42s var(--ease-editorial),
+      opacity 0.42s var(--ease-editorial);
+    will-change: transform, opacity;
+  }
+
+  .unfolding-mobile-deck__card.is-dragging {
+    transition: none;
+  }
+
+  .unfolding-mobile-deck__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .unfolding-mobile-deck__caption {
+    margin: 1.15rem 0 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--color-crimson);
+    text-align: center;
+  }
+
+  .unfolding-mobile-deck__controls {
+    margin-top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .unfolding-mobile-deck__nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--color-crimson-24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-crimson);
+  }
+
+  .unfolding-mobile-deck__count {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--color-crimson-82);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unfolding-lookbook__footer {
+    margin-top: 1.15rem;
+    width: 100%;
+  }
+
+  .unfolding-lookbook__cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unfolding-lookbook__close,
+  .unfolding-tile__card,
+  .unfolding-mobile-deck__card,
+  .unfolding-lookbook__cta,
+  .unfolding-lookbook__cta svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,161 @@
+.velve-about-page {
+  background-color: var(--color-ivory);
+  overflow-x: clip;
+}
+
+/* Compact Founder Section flowing naturally into Crimson Ribbon Timeline */
+.velve-about {
+  padding-top: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding-bottom: 0;
+}
+
+.velve-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 6rem);
+}
+
+.velve-about__portrait-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.velve-about__silhouette {
+  max-width: 440px;
+}
+
+.velve-about__story-col {
+  max-width: 34rem;
+}
+
+.velve-about__eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-crimson-82);
+}
+
+.velve-about__name {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(3.75rem, 6.4vw, 6.1rem);
+  line-height: 1.08;
+  color: var(--color-crimson);
+  padding-right: 0.12em;
+}
+
+.velve-about__designation {
+  margin: 0 0 clamp(1.5rem, 2.8vw, 2.15rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.65vw, 1.48rem);
+  line-height: 1.3;
+  color: var(--color-crimson-82);
+}
+
+.velve-about__quote {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.32rem, 1.95vw, 1.68rem);
+  line-height: 1.42;
+  color: var(--color-crimson);
+}
+
+.velve-about__story {
+  margin: 0 0 clamp(1.75rem, 3vw, 2.35rem);
+  max-width: 38ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.35vw, 1.24rem);
+  line-height: 1.68;
+  color: var(--color-crimson-82);
+}
+
+.velve-about__actions {
+  display: inline-flex;
+}
+
+.velve-about__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.9rem 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-crimson);
+  border: 1px solid var(--color-crimson);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.4s var(--ease-editorial),
+    color 0.4s var(--ease-editorial);
+}
+
+.velve-about__cta svg {
+  transition: transform 0.4s var(--ease-editorial);
+}
+
+.velve-about__cta:hover,
+.velve-about__cta:focus-visible {
+  background-color: var(--color-ivory);
+  color: var(--color-crimson);
+}
+
+.velve-about__cta:hover svg,
+.velve-about__cta:focus-visible svg {
+  transform: translateX(5px);
+}
+
+@media (max-width: 900px) {
+  .velve-about {
+    padding-top: 1.25rem;
+    padding-bottom: 0;
+  }
+
+  .velve-about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .velve-about__silhouette {
+    max-width: min(365px, 82vw);
+  }
+
+  .velve-about__story-col {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .velve-about__name {
+    font-size: clamp(3.35rem, 13.5vw, 4.4rem);
+  }
+
+  .velve-about__actions,
+  .velve-about__cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velve-about__cta,
+  .velve-about__cta svg {
+    transition: none;
+  }
+}
