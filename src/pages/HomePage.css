@@ -31,3 +31,9 @@
   font-style: italic;
   font-weight: 400;
 }
+
+@media (max-width: 1024px) {
+  .velve-atelier-pause {
+    display: none;
+  }
+}

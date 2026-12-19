@@ -279,21 +279,37 @@
   }
 }
 
-/* Preserved Tablet & Mobile Editorial Composition */
+/* Single cohesive Tablet & Mobile Hero Container (desktop >=1025px unchanged) */
 @media (max-width: 1024px) {
   .velve-hero {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    min-height: 100svh;
-    align-content: start;
-    padding-bottom: 1.75rem;
+    grid-template-rows: 1fr;
+    min-height: clamp(540px, 80svh, 680px);
+    align-items: stretch;
+    overflow: hidden;
   }
 
+  /* Portrait starts cleanly below fixed header and slides left-to-right out of frame */
   .velve-hero__portrait-layer {
     grid-area: 1 / 1;
-    justify-self: start;
-    height: clamp(275px, 42svh, 420px);
+    justify-self: stretch;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
     min-height: auto;
+    max-height: none;
+    padding-top: var(--header-height);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .velve-hero__portrait-reveal,
+  .velve-hero__portrait-scroll {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
   }
 
   .velve-hero__portrait-img {
@@ -301,92 +317,108 @@
     width: auto;
     max-width: 100%;
     object-fit: contain;
-    object-position: left top;
+    object-position: center bottom;
   }
 
+  /* Centered editorial typography & CTA inside the same cohesive container */
   .velve-hero__content-col {
-    grid-area: 2 / 1;
-    justify-self: stretch;
-    align-self: start;
-    padding-top: 1.35rem;
+    grid-area: 1 / 1;
+    justify-self: center;
+    align-self: center;
+    width: 100%;
+    z-index: 3;
+    padding-top: calc(var(--header-height) + 1rem);
+    padding-bottom: 1.75rem;
     padding-inline: var(--gutter-x);
-    padding-bottom: 1rem;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .velve-hero__text-block {
     width: 100%;
-    max-width: 34rem;
-    align-items: flex-start;
-    text-align: left;
+    max-width: 26rem;
+    align-items: center;
+    text-align: center;
   }
 
   .velve-hero__copy {
-    margin-inline: 0;
+    margin-inline: auto;
   }
 
+  /* Cosmetic products positioned behind the text as a soft 15–20% background layer */
   .velve-hero__products-stage {
-    grid-area: 3 / 1;
+    grid-area: 1 / 1;
     position: relative;
     right: auto;
     left: auto;
     bottom: auto;
-    justify-self: start;
-    margin: 1.25rem 0 0 var(--gutter-x);
-    width: min(350px, 78vw);
+    justify-self: center;
+    align-self: center;
+    margin: calc(var(--header-height) * 0.5) 0 0;
+    width: min(390px, 88vw);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.18;
+  }
+
+  .velve-hero__product {
+    pointer-events: none;
+  }
+
+  .velve-hero__product-img {
+    filter: none;
   }
 }
 
 @media (max-width: 640px) {
   .velve-hero {
-    padding-bottom: 1.5rem;
-  }
-
-  .velve-hero__portrait-layer {
-    height: clamp(255px, 39svh, 330px);
+    min-height: clamp(500px, 76svh, 595px);
   }
 
   .velve-hero__content-col {
-    padding-top: 1.15rem;
-    padding-bottom: 0.75rem;
+    padding-top: calc(var(--header-height) + 0.75rem);
+    padding-bottom: 1.35rem;
   }
 
   .velve-hero__eyebrow {
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.6rem;
   }
 
   .velve-hero__headline {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.8rem;
   }
 
   .velve-hero__line--italic {
-    font-size: clamp(1.9rem, 7vw, 2.45rem);
+    font-size: clamp(1.85rem, 6.8vw, 2.35rem);
   }
 
   .velve-hero__line--script {
-    font-size: clamp(3.75rem, 14vw, 4.9rem);
+    font-size: clamp(3.55rem, 13.8vw, 4.7rem);
   }
 
   .velve-hero__copy {
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
     font-size: 0.92rem;
+    max-width: 30ch;
   }
 
   .velve-hero__cta {
-    width: 100%;
+    width: min(100%, 19.5rem);
     justify-content: center;
-    padding: 0.82rem 1.5rem;
+    padding: 0.85rem 1.6rem;
   }
 
   .velve-hero__products-stage {
-    width: min(295px, 78vw);
-    margin: 1.25rem 0 0 var(--gutter-x);
+    width: min(335px, 90vw);
   }
 }
 
 @media (max-width: 374px) {
+  .velve-hero {
+    min-height: clamp(480px, 74svh, 540px);
+  }
+
   .velve-hero__line--script {
-    font-size: clamp(3.15rem, 13.5vw, 3.75rem);
+    font-size: clamp(3.15rem, 13.2vw, 3.75rem);
   }
 }
 

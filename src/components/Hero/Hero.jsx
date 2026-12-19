@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -8,7 +8,7 @@ import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Ensures the dedicated 1.5s mobile cinematic entrance plays only once per page visit
+// Ensures the dedicated mobile entrance plays only once per session after completing
 let hasPlayedMobileIntro = false;
 
 export default function Hero() {
@@ -20,8 +20,10 @@ export default function Hero() {
   const line2Ref = useRef(null);
   const copyRef = useRef(null);
   const ctaRef = useRef(null);
+  const portraitLayerRef = useRef(null);
   const portraitRevealRef = useRef(null);
   const portraitScaleRef = useRef(null);
+  const productsStageRef = useRef(null);
   const productRefs = useRef([]);
   const tapTimerRef = useRef(null);
 
@@ -33,7 +35,7 @@ export default function Hero() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
@@ -46,7 +48,7 @@ export default function Hero() {
         ctaRef.current,
       ];
 
-      mm.add('(prefers-reduced-motion: reduce)', () => {
+      mm.add('(min-width: 1025px) and (prefers-reduced-motion: reduce)', () => {
         gsap.set([portraitRevealRef.current, ...textNodes, ...productNodes], {
           clearProps: 'all',
           opacity: 1,
@@ -55,6 +57,18 @@ export default function Hero() {
           yPercent: 0,
           scale: 1,
           clipPath: 'none',
+        });
+      });
+
+      mm.add('(max-width: 1024px) and (prefers-reduced-motion: reduce)', () => {
+        gsap.set(portraitLayerRef.current, { autoAlpha: 0, pointerEvents: 'none' });
+        gsap.set(productsStageRef.current, { opacity: 0.18 });
+        gsap.set([...textNodes, ...productNodes], {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          yPercent: 0,
+          scale: 1,
         });
       });
 
@@ -140,10 +154,15 @@ export default function Hero() {
         );
       });
 
-      // Dedicated mobile & tablet cinematic 1.5s entrance (runs once per page visit)
+      // Mobile & tablet sequence:
+      // 1. Show portrait prominently below header for 1s
+      // 2. Slide portrait smoothly left-to-right until completely off-screen
+      // 3. Reveal heading, description, CTA, and 18% opacity cosmetic products behind text
       mm.add('(max-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         if (hasPlayedMobileIntro) {
-          gsap.set([portraitRevealRef.current, ...textNodes, ...productNodes], {
+          gsap.set(portraitLayerRef.current, { autoAlpha: 0, pointerEvents: 'none' });
+          gsap.set(productsStageRef.current, { opacity: 0.18 });
+          gsap.set([...textNodes, ...productNodes], {
             opacity: 1,
             x: 0,
             y: 0,
@@ -154,62 +173,57 @@ export default function Hero() {
           return;
         }
 
-        hasPlayedMobileIntro = true;
-
+        gsap.set(portraitLayerRef.current, { autoAlpha: 1, pointerEvents: 'none' });
         gsap.set(portraitRevealRef.current, {
-          opacity: 0,
-          scale: 1.2,
-          y: '7vh',
-          transformOrigin: '32% 30%',
+          opacity: 1,
+          x: 0,
+          y: 0,
+          scale: 1,
+          clipPath: 'none',
         });
-        gsap.set([...textNodes, ...productNodes], {
-          opacity: 0,
-          y: 20,
+        gsap.set(productsStageRef.current, { opacity: 0 });
+        gsap.set(productNodes, { opacity: 1, y: 0 });
+        gsap.set(textNodes, { opacity: 0, y: 18 });
+
+        const mobileTl = gsap.timeline({
+          onComplete: () => {
+            hasPlayedMobileIntro = true;
+            gsap.set(portraitLayerRef.current, { autoAlpha: 0, pointerEvents: 'none' });
+          },
         });
 
-        const mobileTl = gsap.timeline();
-
-        // First 1.5 seconds: prominent portrait showcase without blocking scroll
+        // Hold portrait prominently for exactly 1.0s, then slide left-to-right off-screen
         mobileTl
-          .to(portraitRevealRef.current, {
-            opacity: 1,
-            duration: 0.65,
-            ease: 'power2.out',
-          })
-          // After 1.5s total: transition portrait to final mobile position
           .to(
             portraitRevealRef.current,
             {
-              scale: 1,
-              y: 0,
-              duration: 1.15,
-              ease: 'power3.out',
+              x: () => (sectionRef.current?.offsetWidth || window.innerWidth) + 40,
+              opacity: 0,
+              duration: 0.9,
+              ease: 'power3.inOut',
             },
-            1.5
+            1.0
           )
-          // Reveal headline, supporting copy & CTA smoothly upward
+          // Strictly after portrait disappears (1.9s), reveal text, CTA, and low-opacity product backdrop
+          .to(
+            productsStageRef.current,
+            {
+              opacity: 0.18,
+              duration: 0.85,
+              ease: 'power2.out',
+            },
+            1.92
+          )
           .to(
             textNodes,
             {
               opacity: 1,
               y: 0,
-              duration: 0.85,
-              stagger: 0.09,
+              duration: 0.72,
+              stagger: 0.085,
               ease: 'power3.out',
             },
-            1.72
-          )
-          // Simultaneously reveal bottom-left cosmetic products with subtle stagger
-          .to(
-            productNodes,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              stagger: 0.08,
-              ease: 'power2.out',
-            },
-            1.72
+            1.94
           );
       });
     }, sectionRef);
@@ -237,7 +251,7 @@ export default function Hero() {
       aria-label="VELVÉ Editorial Hero"
     >
       {/* Left seamless transparent-PNG beauty portrait extending cleanly behind top header */}
-      <div className="velve-hero__portrait-layer" data-cursor="image">
+      <div ref={portraitLayerRef} className="velve-hero__portrait-layer" data-cursor="image">
         <div ref={portraitRevealRef} className="velve-hero__portrait-reveal">
           <div ref={portraitScaleRef} className="velve-hero__portrait-scroll">
             <img
@@ -245,7 +259,7 @@ export default function Hero() {
               alt={HERO_MEDIA.portrait.alt}
               className="velve-hero__portrait-img"
               loading="eager"
-              decoding="async"
+              decoding="sync"
             />
           </div>
         </div>
@@ -293,6 +307,7 @@ export default function Hero() {
 
       {/* Lower-left / lower-center overlapping luxury cosmetic collection closer to portrait */}
       <div
+        ref={productsStageRef}
         className="velve-hero__products-stage"
         aria-label="VELVÉ Cosmetics Collection"
       >
