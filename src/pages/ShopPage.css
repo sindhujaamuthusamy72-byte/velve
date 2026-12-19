@@ -123,11 +123,6 @@
   transition: transform 0.45s var(--ease-editorial);
 }
 
-.velve-shop-card:hover .velve-shop-card__media-scale,
-.velve-shop-card:focus-within .velve-shop-card__media-scale {
-  transform: scale(1.06);
-}
-
 .velve-shop-card__quickview-hint {
   position: absolute;
   left: 50%;
@@ -146,11 +141,6 @@
   pointer-events: none;
   white-space: nowrap;
   transition: opacity 300ms var(--ease-editorial);
-}
-
-.velve-shop-card:hover .velve-shop-card__quickview-hint,
-.velve-shop-card:focus-within .velve-shop-card__quickview-hint {
-  opacity: 1;
 }
 
 .velve-shop-card__meta {
@@ -208,25 +198,62 @@
   transition: color 320ms var(--ease-editorial), opacity 250ms var(--ease-editorial);
 }
 
-.velve-shop-card__bag-btn:hover {
-  opacity: 0.72;
+/* Full-card signature crimson hover on fine-pointer desktop + keyboard focus-visible + clean touch press */
+@media (hover: hover) and (pointer: fine) {
+  .velve-shop-card:hover .velve-shop-card__media-scale {
+    transform: scale(1.06);
+  }
+
+  .velve-shop-card:hover .velve-shop-card__quickview-hint {
+    opacity: 1;
+  }
+
+  .velve-shop-card__bag-btn:hover {
+    opacity: 0.72;
+  }
+
+  .velve-shop-card:hover {
+    background-color: var(--color-crimson);
+  }
+
+  .velve-shop-card:hover .velve-shop-card__name-btn,
+  .velve-shop-card:hover .velve-shop-card__type,
+  .velve-shop-card:hover .velve-shop-card__price,
+  .velve-shop-card:hover .velve-shop-card__bag-btn {
+    color: var(--color-ivory);
+  }
 }
 
-/* Full-card signature crimson hover with ivory text & icons */
-.velve-shop-card:hover,
-.velve-shop-card:focus-within {
+.velve-shop-card:has(:focus-visible) {
   background-color: var(--color-crimson);
 }
 
-.velve-shop-card:hover .velve-shop-card__name-btn,
-.velve-shop-card:focus-within .velve-shop-card__name-btn,
-.velve-shop-card:hover .velve-shop-card__type,
-.velve-shop-card:focus-within .velve-shop-card__type,
-.velve-shop-card:hover .velve-shop-card__price,
-.velve-shop-card:focus-within .velve-shop-card__price,
-.velve-shop-card:hover .velve-shop-card__bag-btn,
-.velve-shop-card:focus-within .velve-shop-card__bag-btn {
+.velve-shop-card:has(:focus-visible) .velve-shop-card__media-scale {
+  transform: scale(1.06);
+}
+
+.velve-shop-card:has(:focus-visible) .velve-shop-card__quickview-hint {
+  opacity: 1;
+}
+
+.velve-shop-card:has(:focus-visible) .velve-shop-card__name-btn,
+.velve-shop-card:has(:focus-visible) .velve-shop-card__type,
+.velve-shop-card:has(:focus-visible) .velve-shop-card__price,
+.velve-shop-card:has(:focus-visible) .velve-shop-card__bag-btn {
   color: var(--color-ivory);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .velve-shop-card:active {
+    background-color: var(--color-crimson);
+  }
+
+  .velve-shop-card:active .velve-shop-card__name-btn,
+  .velve-shop-card:active .velve-shop-card__type,
+  .velve-shop-card:active .velve-shop-card__price,
+  .velve-shop-card:active .velve-shop-card__bag-btn {
+    color: var(--color-ivory);
+  }
 }
 
 @media (max-width: 1024px) {

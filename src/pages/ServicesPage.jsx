@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import gsap from 'gsap';
 import HangingPortrait from '../components/HangingPortrait/HangingPortrait';
@@ -21,7 +21,7 @@ export default function ServicesPage() {
   const selectedService =
     ATELIER_SERVICES.find((item) => item.id === selectedId) || null;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       mm.add('(prefers-reduced-motion: reduce)', () => {
@@ -43,7 +43,7 @@ export default function ServicesPage() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!selectedService || !panelRef.current) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

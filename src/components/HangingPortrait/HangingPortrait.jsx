@@ -31,6 +31,7 @@ export default function HangingPortrait({
 
   const pendulumTweenRef = useRef(null);
   const interactingRef = useRef(false);
+  const wasPickedUpRef = useRef(false);
 
   const getGeometry = useCallback(() => {
     const colEl = colRef.current;
@@ -209,13 +210,14 @@ export default function HangingPortrait({
     };
   }, [index, service.pendulumAngle, service.pendulumDelay, service.pendulumDuration]);
 
-  // Fade suspension threads & pause pendulum while photograph is lifted into lookbook
+  // Fade suspension threads & pause pendulum only when picked up state transitions
   useEffect(() => {
     const svgEl = svgRef.current;
     const pendEl = pendulumRef.current;
     if (!svgEl || !pendEl) return;
 
     if (isPickedUp) {
+      wasPickedUpRef.current = true;
       resetTilt(true);
       pendulumTweenRef.current?.pause();
       gsap.set(pendEl, { rotation: 0 });
@@ -224,7 +226,8 @@ export default function HangingPortrait({
         duration: 0.3,
         ease: 'power2.out',
       });
-    } else {
+    } else if (wasPickedUpRef.current) {
+      wasPickedUpRef.current = false;
       gsap.to(svgEl, {
         opacity: 1,
         duration: 0.45,

@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { NAV_LINKS } from '../../constants/navigation';
 import { useBag } from '../../context/useBag';
 import { useBooking } from '../../context/useBooking';
+import { acquireScrollLock } from '../../utils/scrollLock';
 import './Header.css';
 
 export default function Header() {
   const [openPath, setOpenPath] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const toggleBtnRef = useRef(null);
   const { pathname } = useLocation();
   const { totalCount, openBag } = useBag();
   const { openBooking } = useBooking();
@@ -33,11 +35,11 @@ export default function Header() {
       }
     };
 
-    document.body.style.overflow = 'hidden';
+    const releaseLock = acquireScrollLock();
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = '';
+      releaseLock();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [menuOpen]);
@@ -95,6 +97,7 @@ export default function Header() {
           </button>
 
           <button
+            ref={toggleBtnRef}
             type="button"
             className="velve-header__toggle"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -137,10 +140,9 @@ export default function Header() {
             type="button"
             tabIndex={menuOpen ? 0 : -1}
             className="velve-mobile-drawer__cta"
-            onClick={(e) => {
-              const btn = e.currentTarget;
+            onClick={() => {
               setOpenPath(null);
-              openBooking('', btn);
+              openBooking('', toggleBtnRef.current);
             }}
           >
             Book Appointment

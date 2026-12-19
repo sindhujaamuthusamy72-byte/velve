@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus, X } from 'lucide-react';
 import { formatINR } from '../../constants/shop';
 import { useBag } from '../../context/useBag';
+import { acquireScrollLock } from '../../utils/scrollLock';
 import ProductVisual from './ProductVisual';
 import './BagDrawer.css';
 
@@ -30,8 +31,7 @@ export default function BagDrawer() {
   useEffect(() => {
     if (!isBagOpen) return undefined;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseLock = acquireScrollLock();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -45,7 +45,7 @@ export default function BagDrawer() {
     });
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseLock();
       window.removeEventListener('keydown', onKeyDown);
       window.cancelAnimationFrame(rafId);
     };

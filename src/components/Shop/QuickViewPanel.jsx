@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Minus, Plus, X } from 'lucide-react';
 import { formatINR } from '../../constants/shop';
 import { useBag } from '../../context/useBag';
+import { acquireScrollLock } from '../../utils/scrollLock';
 import ProductVisual from './ProductVisual';
 import './QuickViewPanel.css';
 
@@ -147,8 +148,7 @@ export default function QuickViewPanel({ product, onClose }) {
   useEffect(() => {
     if (!isOpen) return undefined;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseLock = acquireScrollLock();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -162,7 +162,7 @@ export default function QuickViewPanel({ product, onClose }) {
     });
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseLock();
       window.removeEventListener('keydown', onKeyDown);
       window.cancelAnimationFrame(rafId);
     };

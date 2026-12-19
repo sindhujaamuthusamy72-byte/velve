@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { useBooking } from '../../context/useBooking';
 import { usePerspectiveTilt } from '../../hooks/usePerspectiveTilt';
+import { acquireScrollLock } from '../../utils/scrollLock';
 import './UnfoldingLookbook.css';
 
 gsap.registerPlugin(Flip);
@@ -71,8 +72,8 @@ function LookbookCard({
             alt={item.alt}
             className="unfolding-tile__img"
             style={{ objectPosition: item.objectPosition || 'center 16%' }}
-            loading={isCenter ? 'eager' : 'lazy'}
-            decoding="async"
+            loading="eager"
+            decoding="sync"
           />
         </button>
       </div>
@@ -197,14 +198,7 @@ export default function UnfoldingLookbook({
 
   // Lock background scroll cleanly without shifting scroll position
   useEffect(() => {
-    const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
-    };
+    return acquireScrollLock();
   }, []);
 
   // Beat 1 -> Beat 2 -> Beat 3 continuous opening transition (runs once per mount, StrictMode-safe)
@@ -883,7 +877,7 @@ export default function UnfoldingLookbook({
                       className="unfolding-mobile-deck__img"
                       style={{ objectPosition: card.objectPosition || 'center 16%' }}
                       loading="eager"
-                      decoding="async"
+                      decoding="sync"
                       draggable={false}
                     />
                   </figure>

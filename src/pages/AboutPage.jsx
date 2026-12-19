@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -12,7 +12,7 @@ export default function AboutPage() {
   const portraitRef = useRef(null);
   const storyRefs = useRef([]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       const storyNodes = storyRefs.current.filter(Boolean);

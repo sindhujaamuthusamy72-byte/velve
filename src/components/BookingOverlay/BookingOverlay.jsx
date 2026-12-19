@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useBooking } from '../../context/useBooking';
+import { acquireScrollLock } from '../../utils/scrollLock';
 import './BookingOverlay.css';
 
 const EXPERIENCE_OPTIONS = [
@@ -304,10 +305,7 @@ export default function BookingOverlay() {
   useEffect(() => {
     if (!isOpen) return undefined;
 
-    const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
+    const releaseLock = acquireScrollLock();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -322,8 +320,7 @@ export default function BookingOverlay() {
     });
 
     return () => {
-      document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
+      releaseLock();
       window.removeEventListener('keydown', onKeyDown);
       window.cancelAnimationFrame(rafId);
     };

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import CircularLookbook from '../components/CircularLookbook/CircularLookbook';
 import { LOOKBOOK_PHOTOGRAPHS } from '../constants/lookbook';
@@ -9,7 +9,7 @@ export default function PortfolioPage() {
   const headerRef = useRef(null);
   const taglineRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       mm.add('(prefers-reduced-motion: reduce)', () => {

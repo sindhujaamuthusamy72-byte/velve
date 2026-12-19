@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useLayoutEffect, useId, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './CrimsonRibbonTimeline.css';
@@ -126,7 +126,7 @@ export default function CrimsonRibbonTimeline() {
   const mobChapterRefs = useRef([]);
   const mobMarkerRefs = useRef([]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       const chapters = chapterRefs.current.filter(Boolean);

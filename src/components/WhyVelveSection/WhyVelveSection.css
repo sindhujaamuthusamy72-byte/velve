@@ -172,8 +172,21 @@
   transition: color 300ms var(--ease-editorial);
 }
 
-/* Signature crimson hover & active touch state */
-.velve-why__promise:hover,
+/* Signature crimson hover on fine-pointer desktop + keyboard focus-visible + touch toggle (.is-active) */
+@media (hover: hover) and (pointer: fine) {
+  .velve-why__promise:hover {
+    background-color: var(--color-crimson);
+    border-color: var(--color-crimson);
+    color: var(--color-ivory);
+  }
+
+  .velve-why__promise:hover .velve-why__promise-icon,
+  .velve-why__promise:hover .velve-why__promise-title,
+  .velve-why__promise:hover .velve-why__promise-sub {
+    color: var(--color-ivory);
+  }
+}
+
 .velve-why__promise:focus-visible,
 .velve-why__promise.is-active {
   background-color: var(--color-crimson);
@@ -181,13 +194,10 @@
   color: var(--color-ivory);
 }
 
-.velve-why__promise:hover .velve-why__promise-icon,
 .velve-why__promise:focus-visible .velve-why__promise-icon,
 .velve-why__promise.is-active .velve-why__promise-icon,
-.velve-why__promise:hover .velve-why__promise-title,
 .velve-why__promise:focus-visible .velve-why__promise-title,
 .velve-why__promise.is-active .velve-why__promise-title,
-.velve-why__promise:hover .velve-why__promise-sub,
 .velve-why__promise:focus-visible .velve-why__promise-sub,
 .velve-why__promise.is-active .velve-why__promise-sub {
   color: var(--color-ivory);

@@ -23,51 +23,44 @@ function computeStageMetrics(stageWidth, viewportHeight, total) {
   const w = Math.max(320, stageWidth || 1200);
   const vh = Math.max(560, viewportHeight || 840);
 
-  let maxCardH;
-  let maxCardW;
+  let cardH;
+  let cardW;
   let xSide;
 
   if (w >= 1024) {
-    maxCardH = clamp(vh * 0.5, 320, 495);
-    maxCardW = Math.min(maxCardH * 0.84, w * 0.27);
-    xSide = Math.min(w * 0.3, maxCardW * 0.98);
+    cardH = Math.round(clamp(vh * 0.5, 320, 480));
+    cardW = Math.round(Math.min(cardH * 0.75, w * 0.255));
+    cardH = Math.round(cardW / 0.75);
+    xSide = Math.min(w * 0.3, cardW * 1.05);
   } else if (w >= 640) {
-    maxCardH = clamp(vh * 0.45, 270, 410);
-    maxCardW = Math.min(maxCardH * 0.84, w * 0.35);
-    xSide = Math.min(w * 0.31, maxCardW * 0.93);
+    cardH = Math.round(clamp(vh * 0.44, 265, 390));
+    cardW = Math.round(Math.min(cardH * 0.75, w * 0.33));
+    cardH = Math.round(cardW / 0.75);
+    xSide = Math.min(w * 0.31, cardW * 1.0);
   } else {
-    maxCardH = clamp(vh * 0.39, 225, 340);
-    maxCardW = Math.min(maxCardH * 0.84, w * 0.4);
+    cardW = Math.round(clamp(w * 0.44, 152, 204));
+    cardH = Math.round(cardW / 0.75);
+    const maxH = Math.round(clamp(vh * 0.4, 220, 300));
+    if (cardH > maxH) {
+      cardH = maxH;
+      cardW = Math.round(cardH * 0.75);
+    }
     xSide = w * 0.34;
   }
 
   const rx = xSide / Math.sin(stepAngle);
-  const rz = clamp(rx * 0.56, 180, 340);
-  const ry = Math.min(18, maxCardH * 0.035);
+  const rz = clamp(rx * 0.56, 175, 330);
+  const ry = Math.min(16, cardH * 0.032);
 
   return {
-    stageHeight: Math.round(maxCardH + 28),
-    maxCardW,
-    maxCardH,
+    stageHeight: Math.round(cardH + 26),
+    cardW,
+    cardH,
     xSide,
     rx,
     rz,
     ry,
     stepAngle,
-  };
-}
-
-function computeFittedFrame(naturalW, naturalH, maxCardW, maxCardH) {
-  const ratio = naturalW / Math.max(1, naturalH);
-  let height = maxCardH;
-  let width = height * ratio;
-  if (width > maxCardW) {
-    width = maxCardW;
-    height = width / ratio;
-  }
-  return {
-    width: Math.round(width),
-    height: Math.round(height),
   };
 }
 
@@ -105,18 +98,31 @@ export default function CircularLookbook({ items }) {
   const isPausedRef = useRef(isPaused);
   const isDraggingRef = useRef(false);
   const didDragRef = useRef(false);
+  const dragResetTimerRef = useRef(null);
 
   const metrics = useMemo(
     () => computeStageMetrics(stageBox.width, stageBox.height, total),
     [stageBox.width, stageBox.height, total]
   );
 
-  const frames = useMemo(
-    () =>
-      items.map((item) =>
-        computeFittedFrame(item.width, item.height, metrics.maxCardW, metrics.maxCardH)
-      ),
-    [items, metrics.maxCardW, metrics.maxCardH]
+  // Consistent uniform 3:4 frame box across all 10 photographs so React never mutates
+  // inline dimension styles mid-transition and side spacing stays balanced.
+  const itemBoxStyle = useMemo(
+    () => ({
+      width: `${metrics.cardW}px`,
+      height: `${metrics.cardH}px`,
+      marginLeft: `${-metrics.cardW / 2}px`,
+      marginTop: `${-metrics.cardH / 2}px`,
+    }),
+    [metrics.cardW, metrics.cardH]
+  );
+
+  const frameBoxStyle = useMemo(
+    () => ({
+      width: `${metrics.cardW}px`,
+      height: `${metrics.cardH}px`,
+    }),
+    [metrics.cardW, metrics.cardH]
   );
 
   const metricsRef = useRef(metrics);
@@ -212,7 +218,7 @@ export default function CircularLookbook({ items }) {
     (progress) => {
       const { rx, rz, ry, stepAngle } = metricsRef.current;
       const sideCosDiff = 1 - Math.cos(stepAngle);
-      const fadeEndAngle = 1.187; // ~68 deg, fully tucked behind before +/-72 deg
+      const fadeEndAngle = 1.2; // tucked smoothly behind before +/-72 deg
 
       const nearest = (((Math.round(progress) % total) + total) % total);
       if (nearest !== activeIndexRef.current) {
@@ -235,7 +241,7 @@ export default function CircularLookbook({ items }) {
         const y = -ry * (1 - cosT);
         const z = rz * (cosT - 1);
 
-        // Smooth scale: 1.0 at center, ~0.797 * perspective (~0.77-0.78) at +/-36 deg
+        // Smooth scale: 1.0 at center, ~0.77 apparent scale at +/-36 deg
         const cosNorm = (1 + cosT) * 0.5;
         const scale = 0.36 + 0.64 * Math.pow(cosNorm, 3.8);
 
@@ -327,12 +333,14 @@ export default function CircularLookbook({ items }) {
       !imagesReadyRef.current ||
       isPausedRef.current ||
       isDraggingRef.current ||
+      orbitTweenRef.current ||
       (typeof document !== 'undefined' && document.hidden)
     ) {
       return;
     }
 
     autoplayCallRef.current = gsap.delayedCall(HOLD_SECONDS, () => {
+      autoplayCallRef.current = null;
       const nextTarget = Math.round(targetProgressRef.current) + 1;
       animateToProgress(nextTarget, TRANSITION_SECONDS, 'power2.inOut');
     });
@@ -352,12 +360,12 @@ export default function CircularLookbook({ items }) {
     return clearAutoplayTimer;
   }, [imagesReady, isPaused, scheduleAutoplay, clearAutoplayTimer]);
 
-  // Pause countdown while browser tab is hidden and resume when visible
+  // Pause countdown while browser tab is hidden and resume cleanly when visible
   useEffect(() => {
     const onVisibilityChange = () => {
       if (document.hidden) {
         clearAutoplayTimer();
-      } else {
+      } else if (!orbitTweenRef.current) {
         scheduleAutoplay();
       }
     };
@@ -365,27 +373,33 @@ export default function CircularLookbook({ items }) {
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, [clearAutoplayTimer, scheduleAutoplay]);
 
-  // Cleanup GSAP tweens on unmount
+  // Cleanup GSAP tweens and timers on unmount
   useEffect(() => {
     return () => {
       clearAutoplayTimer();
       if (orbitTweenRef.current) {
         orbitTweenRef.current.kill();
+        orbitTweenRef.current = null;
+      }
+      if (dragResetTimerRef.current) {
+        window.clearTimeout(dragResetTimerRef.current);
       }
     };
   }, [clearAutoplayTimer]);
 
+  // Controlled step navigation: caps lookahead to prevent rapid-click whipping/flickering
   const stepBy = useCallback(
     (delta) => {
-      const base = orbitTweenRef.current
-        ? targetProgressRef.current
-        : orbitRef.current.progress;
-      const nextTarget = Math.round(base) + delta;
-      const distance = Math.abs(nextTarget - orbitRef.current.progress);
-      const duration =
-        distance <= 1.05
-          ? TRANSITION_SECONDS
-          : Math.min(1.15, 0.9 + (distance - 1) * 0.1);
+      const current = orbitRef.current.progress;
+      const base = orbitTweenRef.current ? targetProgressRef.current : current;
+      const rawTarget = Math.round(base) + delta;
+      const minAllowed = Math.floor(current) - 1;
+      const maxAllowed = Math.ceil(current) + 1;
+      const nextTarget = clamp(rawTarget, minAllowed, maxAllowed);
+      if (Math.abs(nextTarget - current) < 0.01) return;
+
+      const distance = Math.abs(nextTarget - current);
+      const duration = clamp(distance * TRANSITION_SECONDS, 0.52, 1.35);
       animateToProgress(nextTarget, duration, 'power2.inOut');
     },
     [animateToProgress]
@@ -398,7 +412,9 @@ export default function CircularLookbook({ items }) {
       const delta = getCircularDelta(index, current, total);
       if (Math.abs(delta) < 0.05) return;
       const nextTarget = Math.round(current + delta);
-      animateToProgress(nextTarget, TRANSITION_SECONDS, 'power2.inOut');
+      const distance = Math.abs(nextTarget - current);
+      const duration = clamp(distance * TRANSITION_SECONDS, 0.52, 1.35);
+      animateToProgress(nextTarget, duration, 'power2.inOut');
     },
     [animateToProgress, total]
   );
@@ -487,9 +503,12 @@ export default function CircularLookbook({ items }) {
 
         animateToProgress(snappedTarget, snapDuration, 'power3.out');
 
-        window.setTimeout(() => {
+        if (dragResetTimerRef.current) {
+          window.clearTimeout(dragResetTimerRef.current);
+        }
+        dragResetTimerRef.current = window.setTimeout(() => {
           didDragRef.current = false;
-        }, 0);
+        }, 50);
       };
 
       const cleanup = () => {
@@ -528,7 +547,6 @@ export default function CircularLookbook({ items }) {
         onPointerDown={handleStagePointerDown}
       >
         {items.map((item, idx) => {
-          const frame = frames[idx];
           const delta = getCircularDelta(idx, activeIndex, total);
           const isCenter = delta === 0;
           const isSide = Math.abs(delta) === 1;
@@ -540,12 +558,7 @@ export default function CircularLookbook({ items }) {
                 itemRefs.current[idx] = el;
               }}
               className="lookbook-exhibition__item"
-              style={{
-                width: `${frame.width}px`,
-                height: `${frame.height}px`,
-                marginLeft: `${-frame.width / 2}px`,
-                marginTop: `${-frame.height / 2}px`,
-              }}
+              style={itemBoxStyle}
             >
               <button
                 type="button"
@@ -561,13 +574,7 @@ export default function CircularLookbook({ items }) {
                 }
                 onClick={() => handleSelectPhotograph(idx)}
               >
-                <div
-                  className="lookbook-exhibition__frame"
-                  style={{
-                    width: `${frame.width}px`,
-                    height: `${frame.height}px`,
-                  }}
-                >
+                <div className="lookbook-exhibition__frame" style={frameBoxStyle}>
                   <img
                     src={item.src}
                     alt={item.alt}
@@ -575,7 +582,7 @@ export default function CircularLookbook({ items }) {
                     height={item.height}
                     className="lookbook-exhibition__img"
                     loading="eager"
-                    decoding="async"
+                    decoding="sync"
                     draggable={false}
                   />
                   <span
